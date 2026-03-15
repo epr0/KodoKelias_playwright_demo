@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Profile')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container mt-4 mb-5">
+    <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <span th:text="${success}"></span>
+        <button type="button" class="btn-close" data-mdb-dismiss="alert"></button>
+    </div>
+
+    <h2 class="mb-4"><i class="fas fa-user me-2"></i>Profile</h2>
+
+    <div class="card shadow" style="max-width: 600px;">
+        <div class="card-body p-4">
+            <div class="mb-3">
+                <strong>Username:</strong>
+                <span th:text="${user.username}" id="profile-username"></span>
+            </div>
+            <div class="mb-3">
+                <strong>Role:</strong>
+                <span class="badge bg-primary" th:text="${user.role}" id="profile-role"></span>
+            </div>
+
+            <hr/>
+
+            <form th:action="@{/profile}" method="post" id="profile-form">
+                <div data-mdb-input-init class="form-outline mb-4">
+                    <input type="text" name="fullName" th:value="${user.fullName}" class="form-control" id="fullName" required/>
+                    <label class="form-label" for="fullName">Full Name</label>
+                </div>
+                <button type="submit" data-mdb-ripple-init class="btn btn-primary" id="update-profile-btn">
+                    <i class="fas fa-save me-1"></i>Update Profile
+                </button>
+            </form>
+        </div>
+    </div>
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer :: scripts}"></div>
+</body>
+</html>
